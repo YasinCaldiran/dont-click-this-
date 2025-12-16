@@ -1,0 +1,176 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    cursor: default;
+}
+
+body {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    font-family: 'Montserrat', sans-serif;
+    color: white;
+    background-color: #000;
+}
+
+.bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    object-fit: cover;
+    z-index: -2;
+    transition: opacity 0.1s ease;
+}
+
+.hidden {
+    display: none;
+    opacity: 0;
+}
+
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: -1;
+    transition: background 0.3s ease;
+    pointer-events: none;
+}
+
+.container {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+}
+
+h1 {
+    font-size: 5rem;
+    font-weight: 900;
+    letter-spacing: 5px;
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
+    transition: transform 0.1s;
+    user-select: none;
+    animation: breathe 4s ease-in-out infinite;
+}
+
+@keyframes breathe {
+
+    0%,
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.9;
+        transform: scale(0.98);
+    }
+}
+
+p {
+    font-size: 1.2rem;
+    margin-top: 15px;
+    opacity: 0.8;
+    font-weight: 400;
+    letter-spacing: 2px;
+}
+
+button {
+    margin-top: 60px;
+    padding: 15px 50px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: white;
+    background: transparent;
+    border: 3px solid rgba(255, 255, 255, 0.8);
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+    position: relative;
+    user-select: none;
+}
+
+button:hover {
+    background: white;
+    color: black;
+    box-shadow: 0 0 40px rgba(255, 255, 255, 0.6);
+    transform: scale(1.05);
+    animation: jitter 0.2s infinite;
+}
+
+@keyframes jitter {
+    0% {
+        transform: translate(0, 0) scale(1.05);
+    }
+
+    25% {
+        transform: translate(1px, 1px) scale(1.05);
+    }
+
+    50% {
+        transform: translate(-1px, -1px) scale(1.05);
+    }
+
+    75% {
+        transform: translate(-1px, 1px) scale(1.05);
+    }
+
+    100% {
+        transform: translate(1px, -1px) scale(1.05);
+    }
+}
+
+body.chaos-active .overlay {
+    background: rgba(120, 0, 0, 0.55);
+}
+
+body.chaos-active {
+    animation: screenShake 0.1s infinite;
+}
+
+@keyframes screenShake {
+    0% {
+        transform: translate(2px, 2px) rotate(0deg);
+    }
+
+    25% {
+        transform: translate(-2px, -2px) rotate(-1deg);
+    }
+
+    50% {
+        transform: translate(-2px, 2px) rotate(1deg);
+    }
+
+    75% {
+        transform: translate(2px, -2px) rotate(0deg);
+    }
+
+    100% {
+        transform: translate(2px, 2px) rotate(0deg);
+    }
+}
+
+.runaway-btn {
+    position: absolute;
+    z-index: 1000;
+    background: #000 !important;
+    color: #f00 !important;
+    border-color: #f00 !important;
+    box-shadow: 0 0 20px #f00 !important;
+    transition: top 0.1s ease-out, left 0.1s ease-out;
+}
